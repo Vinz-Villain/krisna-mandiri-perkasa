@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 import { PRODUCTS_CATALOG } from './catalogData';
+import { SEO_CATALOG_CATEGORIES } from './data/catalog';
 import {
   initStorage,
   getProducts,
@@ -26,8 +27,9 @@ import CtaBanner from './components/CtaBanner';
 import Footer from './components/Footer';
 import FloatingRfqBar from './components/FloatingRfqBar';
 import ChatbotWidget from './components/ChatbotWidget';
+import SeoCatalogPage, { CatalogCategoryLinks } from './components/SeoCatalogPages';
 
-export default function App() {
+function MainSite() {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [selectedBrand, setSelectedBrand] = useState('all');
@@ -333,6 +335,8 @@ Mohon dapat dikirimkan surat penawaran resminya. Terima kasih.`;
         defaultWhatsAppNumber={defaultWhatsAppNumber}
       />
 
+      <CatalogCategoryLinks />
+
       {/* 5. Interactive FAQ Accordion */}
       <FaqSection
         onOpenRfq={() => setIsRfqOpen(true)}
@@ -438,4 +442,45 @@ Mohon dapat dikirimkan surat penawaran resminya. Terima kasih.`;
       />
     </div>
   );
+}
+
+function resolveCatalogRoute(pathname) {
+  const normalizedPath = pathname.replace(/\/+$/, '') || '/';
+  const categoryMatch = normalizedPath.match(/^\/kategori\/([^/]+)$/);
+  if (categoryMatch) {
+    let slug;
+    try {
+      slug = decodeURIComponent(categoryMatch[1]);
+    } catch {
+      return { notFound: true };
+    }
+    const category = SEO_CATALOG_CATEGORIES.find((entry) => entry.slug === slug);
+    return category ? { category } : { notFound: true };
+  }
+
+  const productMatch = normalizedPath.match(/^\/produk\/([^/]+)$/);
+  if (productMatch) {
+    let slug;
+    try {
+      slug = decodeURIComponent(productMatch[1]);
+    } catch {
+      return { notFound: true };
+    }
+    const category = SEO_CATALOG_CATEGORIES.find((entry) =>
+      entry.items.some((item) => item.slug === slug)
+    );
+    const product = category?.items.find((item) => item.slug === slug);
+    return product ? { category, product } : { notFound: true };
+  }
+
+  if (normalizedPath.startsWith('/kategori/') || normalizedPath.startsWith('/produk/')) {
+    return { notFound: true };
+  }
+
+  return null;
+}
+
+export default function App({ pathname = typeof window === 'undefined' ? '/' : window.location.pathname } = {}) {
+  const route = resolveCatalogRoute(pathname);
+  return route ? <SeoCatalogPage {...route} /> : <MainSite />;
 }

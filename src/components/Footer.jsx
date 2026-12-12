@@ -13,21 +13,21 @@ export default function Footer({ onFilterCategory, onFilterBrand }) {
             <div className="flex items-center gap-3">
               <img
                 src={kmpLogo}
-                alt="Logo CV. Krisna Mandiri Perkasa"
+                alt="Logo Krisna Mandiri Perkasa (KMP)"
                 className="h-14 sm:h-16 w-auto object-contain bg-white rounded-2xl p-1.5 shadow-sm"
               />
               <div>
                 <div className="font-black text-white text-base sm:text-lg tracking-tight">
-                  CV. KRISNA MANDIRI PERKASA
+                  KRISNA MANDIRI PERKASA (KMP)
                 </div>
                 <div className="text-xs text-slate-400 mt-0.5">
-                  Mitra Pengadaan Suku Cadang Industri
+                  Sparepart Mesin Industri & Komponen Pneumatik
                 </div>
               </div>
             </div>
 
             <p className="text-xs text-slate-400 leading-relaxed">
-              Spesialis pengadaan komponen pneumatik;  Air Cylinder, Solenoid Valve, Filter - Regulator & Lubricator (FRL), Pressure Switch, Pneumatic Turbine Vibrators, Knocker, Fitting, Tubing & Acessories mesin otomasi pabrik berstandar internasional di Indonesia.
+              Krisna Mandiri Perkasa (KMP) melayani pengadaan sparepart mesin industri dan komponen pneumatik, termasuk air cylinder, solenoid valve, FRL, pressure switch, fitting, tubing, dan aksesori otomasi pabrik di Indonesia.
             </p>
 
             <div className="pt-2 text-[11px] font-mono text-slate-400 space-y-1">
