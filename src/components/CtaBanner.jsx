@@ -49,7 +49,7 @@ export default function CtaBanner({ onOpenRfq }) {
         <div className="mt-10 pt-8 border-t border-slate-900 flex flex-wrap items-center justify-center gap-6 text-xs text-slate-400 font-medium">
           <span className="flex items-center gap-1.5">
             <i className="fa-solid fa-check text-[#DC2626]"></i>
-            100% Produk Original Bergaransi
+            100% Produk Original
           </span>
           <span className="flex items-center gap-1.5">
             <i className="fa-solid fa-check text-[#DC2626]"></i>
