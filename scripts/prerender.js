@@ -1,5 +1,5 @@
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
-import { dirname, resolve } from 'node:path';
+import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
+import { basename, dirname, extname, resolve } from 'node:path';
 import { createElement } from 'react';
 import { renderToString } from 'react-dom/server';
 import { createServer } from 'vite';
@@ -41,8 +41,24 @@ function updateHead(html, metadata) {
     .replace(/<link\s+rel="canonical"[^>]*>/i, canonical);
 }
 
+function resolveBuiltAssetUrls(markup, builtAssets) {
+  return markup.replace(/\/src\/assets\/([^/"']+)/g, (sourceUrl, sourceName) => {
+    const extension = extname(sourceName);
+    const stem = basename(sourceName, extension);
+    const builtName = builtAssets.find((name) =>
+      name === sourceName || (name.startsWith(`${stem}-`) && extname(name) === extension)
+    );
+
+    if (!builtName) {
+      throw new Error(`Prerendered asset was not found in dist/assets: ${sourceName}`);
+    }
+    return `/assets/${builtName}`;
+  });
+}
+
 async function main() {
   const template = await readFile(resolve(DIST_DIR, 'index.html'), 'utf8');
+  const builtAssets = await readdir(resolve(DIST_DIR, 'assets'));
   const vite = await createServer({
     configFile: resolve('vite.config.js'),
     server: { middlewareMode: true },
@@ -57,7 +73,10 @@ async function main() {
     const routes = routeList();
 
     for (const route of routes) {
-      const markup = renderToString(createElement(App, { pathname: route.path }));
+      const markup = resolveBuiltAssetUrls(
+        renderToString(createElement(App, { pathname: route.path })),
+        builtAssets
+      );
       const metadata = route.path === '/'
         ? {
             title: 'Krisna Mandiri Perkasa (KMP) | Sparepart Mesin Industri & Pneumatik',
