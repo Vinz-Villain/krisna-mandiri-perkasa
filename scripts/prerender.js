@@ -80,7 +80,7 @@ async function main() {
       const metadata = route.path === '/'
         ? {
             title: 'Krisna Mandiri Perkasa (KMP) | Sparepart Mesin Industri & Pneumatik',
-            description: 'Krisna Mandiri Perkasa (KMP) melayani pengadaan sparepart mesin industri dan komponen pneumatik: air cylinder, solenoid valve, FRL, pressure switch, fitting, serta tubing di Indonesia.',
+            description: 'CV. Krisna Mandiri Perkasa (KMP) adalah pemasok sparepart mesin industri dan komponen pneumatik di Indonesia: air cylinder, solenoid valve, FRL, pressure switch, fitting, dan tubing.',
             path: '/',
           }
         : getSeoPageMetadata(route);

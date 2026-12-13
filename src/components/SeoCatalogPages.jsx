@@ -8,10 +8,19 @@ const ORGANIZATION_SCHEMA = {
   '@type': 'Organization',
   '@id': `${SITE_URL}/#organization`,
   name: 'Krisna Mandiri Perkasa',
-  alternateName: 'KMP',
+  alternateName: ['KMP', 'CV. Krisna Mandiri Perkasa'],
   legalName: 'CV. Krisna Mandiri Perkasa',
   url: `${SITE_URL}/`,
-  description: 'Pengadaan sparepart mesin industri dan komponen pneumatik di Indonesia.',
+  description: 'CV. Krisna Mandiri Perkasa (KMP) adalah pemasok sparepart mesin industri dan komponen pneumatik di Indonesia, termasuk air cylinder, solenoid valve, FRL, pressure switch, fitting, dan tubing.',
+  knowsAbout: [
+    'Sparepart mesin industri',
+    'Komponen pneumatik',
+    'Air cylinder',
+    'Solenoid valve',
+    'Filter regulator lubricator (FRL)',
+    'Pressure switch',
+    'Fitting dan tubing industri',
+  ],
   logo: `${SITE_URL}/logo-kmp.png`,
   telephone: '+6289659586363',
   contactPoint: {
@@ -410,3 +419,4 @@ export default function SeoCatalogPage({ category, product, notFound = false }) 
     </main>
   );
 }
+

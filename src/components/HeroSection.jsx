@@ -725,12 +725,15 @@ export default function HeroSection({
       <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 text-center flex flex-col items-center w-full">
 
         {/* Headline: Clean, Non-Tilted (Suku Cadang Industri in Slate, Presisi & Otomasi Pabrik in Amber) */}
+        <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-red-100 bg-white/90 px-3 py-1.5 text-[11px] font-bold tracking-wide text-slate-700 shadow-sm sm:text-xs">
+          CV. KRISNA MANDIRI PERKASA <span className="text-[#DC2626]">(KMP)</span>
+        </div>
         <div className="flex flex-col items-center justify-center space-y-0.5 sm:space-y-1 w-full">
           <h1 className="text-3xl min-[380px]:text-4xl min-[480px]:text-5xl sm:text-6xl lg:text-[68px] font-extrabold tracking-tight text-slate-900 leading-tight">
-            General Supplier &
+            Supplier Sparepart Mesin
           </h1>
           <h2 className="text-3xl min-[380px]:text-4xl min-[480px]:text-5xl sm:text-6xl lg:text-[68px] font-extrabold tracking-tight text-[#DC2626] leading-tight pb-1">
-            Sparepart Mesin Industri
+            Industri &amp; Pneumatik
           </h2>
         </div>
 
